@@ -12,7 +12,8 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run build:packages && node scripts/dev.mjs",
+    "build": "npm run build:packages && npm run build --workspaces --if-present",
     "test": "vitest run",
     "lint": "eslint .",
     "format": "prettier --write .",

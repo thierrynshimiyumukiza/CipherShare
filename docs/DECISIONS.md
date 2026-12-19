@@ -12,10 +12,9 @@ Choices made while building CipherShare, with the reason for each. Newest sectio
   `node:crypto`, only to cross-check our results.
 - **D-03 The crypto package is compiled to `dist/`** and both apps import that build, so browser and
   server run the same code.
-- **D-04 The apps are skeletons.** The server has `/health` and the web app has one page. Features
-  belong to Phase 3 and later.
+- **D-04 The apps started as skeletons** and were built after the crypto package was finished.
 - **D-05 The credentials note is gitignored.** `EnvrironmentalVariablesSetupReference.txt` holds live
-  credentials. The `.env.example` files hold placeholders, and there is no admin password variable.
+  credentials. The `.env.example` files hold placeholders only.
 
 ## Crypto package
 
@@ -57,3 +56,28 @@ Choices made while building CipherShare, with the reason for each. Newest sectio
     R-11 (one site for interface and API).
   - Phase 4: R-03 (separate HMAC key per recipient), R-08 (resumable key rotation), R-10 (key
     fingerprints).
+
+## Application
+
+- **D-20 `packages/protocol` holds everything both sides must agree on**: how password keys are derived,
+  and how private keys, text and files are sealed. The tests use the same code as the browser.
+- **D-21 Administrators are only created at server start**, from `ADMIN_EMAIL` and `ADMIN_PASSWORD`, with
+  the username `admin`. Registration always makes regular users. 2FA is set up at the first login.
+- **D-22 Every database row has a tag**, checked each time it is read. Rows that fail are refused and
+  logged. System key rotation skips them instead of giving them a valid new tag. Deleting a whole row, or
+  putting back an older copy of one, is not detected.
+- **D-23 System keys:** `data` encrypts profiles, logs and 2FA secrets, and `record` tags rows. They rotate
+  together, and old versions are kept for reading. `lookup` finds usernames and makes fake salts. It never
+  rotates, because a changed fake salt would reveal which usernames do not exist.
+- **D-24 User key rotation** keeps the old key while any copy needs it. Copies of limited or expired posts
+  stay with the old key, because moving them would get around the limit.
+- **D-25 Expiry and download limits do not apply to the owner.** Only file downloads count, across all
+  recipients, and a new file starts the count again. A limit cannot stop a recipient keeping a copy.
+- **D-26 Uploads are one request** that succeeds or fails as a whole (NFR-04).
+- **D-27 Attempts are counted before the password or code is checked**, so parallel guesses cannot pass the
+  limit. Five failures lock an account for 15 minutes. One address may fail 50 times.
+- **D-28 Usernames cannot change**, because stored private keys are tagged with them.
+- **D-29 Private keys live only in a Web Worker's memory.** After a reload the user enters the password
+  again. Nothing secret is kept in browser storage.
+- **D-30 Server tests use PGlite**, which is Postgres running in memory, so they never touch the real
+  database.

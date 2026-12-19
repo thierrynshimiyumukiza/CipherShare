@@ -44,13 +44,13 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['**/bench/**/*.mjs'],
+    files: ['**/bench/**/*.mjs', 'scripts/**/*.mjs'],
     languageOptions: {
       globals: { console: 'readonly', performance: 'readonly', process: 'readonly' },
     },
   },
   {
-    files: ['packages/*/src/**/*.{ts,tsx,js}', 'apps/*/{src,app}/**/*.{ts,tsx,js}'],
+    files: ['packages/*/src/**/*.{ts,tsx,js}', 'apps/*/{src,app,lib,components}/**/*.{ts,tsx,js}'],
     rules: {
       'no-restricted-imports': [
         'error',

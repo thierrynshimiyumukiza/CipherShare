@@ -18,3 +18,8 @@ storage/
 .DS_Store
 .vscode/
 .idea/
+
+# Local tooling
+.claude/
+# Written again by every `next dev`
+apps/web/AGENTS.md

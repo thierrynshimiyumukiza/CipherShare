@@ -2,7 +2,7 @@
 
 Problems found in the SRS while building the crypto package, with a fix for each. **All 11 fixes were
 accepted on 2026-12-19** and override the SRS where they differ. The phase for each one is in
-[DECISIONS.md](DECISIONS.md), D-19. None is built yet.
+[DECISIONS.md](DECISIONS.md), D-19. All are built.
 
 | ID   | SRS section | Problem                                                                                                                                                         | Accepted fix                                                                                                                              |
 | ---- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
