@@ -3,3 +3,5 @@ export * from './sha256.js';
 export { hmacSha256, verifyHmacSha256 } from './hmac.js';
 export * from './pbkdf2.js';
 export * from './sha1.js';
+export * from './random.js';
+export * from './totp.js';

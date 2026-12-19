@@ -10,7 +10,7 @@ row means the building block exists, not that the whole feature does.
 | A-01 | Login and Registration modules for secure authentication and account management |                                 |                                       |
 | A-02 | All user information encrypted before storage and decrypted on retrieval        |                                 |                                       |
 | A-03 | Passwords hashed and salted before storage                                      | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
-| A-04 | Two-step authentication: primary credentials and a second factor                |                                 |                                       |
+| A-04 | Two-step authentication: primary credentials and a second factor                | `packages/crypto/src/totp.ts`   | `packages/crypto/test/totp.test.ts`   |
 | A-05 | Key Management Module: generation, distribution, storage, rotation              |                                 |                                       |
 | A-06 | Create, view, edit posts; view or update profiles; encrypted automatically      |                                 |                                       |
 | A-07 | All critical data (user information, posts, keys) stored encrypted              |                                 |                                       |
@@ -28,7 +28,7 @@ row means the building block exists, not that the whole feature does.
 | FR-01 | Registration               |                                 |                                       |
 | FR-02 | Encrypted user information |                                 |                                       |
 | FR-03 | Password protection        | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
-| FR-04 | Two-step authentication    |                                 |                                       |
+| FR-04 | Two-step authentication    | `packages/crypto/src/totp.ts`   | `packages/crypto/test/totp.test.ts`   |
 | FR-05 | Attempt limits             |                                 |                                       |
 | FR-06 | Profiles                   |                                 |                                       |
 | FR-07 | Create posts               |                                 |                                       |
@@ -66,7 +66,7 @@ row means the building block exists, not that the whole feature does.
 | HMAC-SHA-256          | A-08, FR-18       | `packages/crypto/src/hmac.ts`   | `packages/crypto/test/hmac.test.ts`   |
 | PBKDF2                | A-03, FR-03       | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
 | SHA-1, HMAC-SHA-1     | FR-04             | `packages/crypto/src/sha1.ts`   | `packages/crypto/test/sha1.test.ts`   |
-| TOTP                  | A-04, FR-04       |                                 |                                       |
+| TOTP                  | A-04, FR-04       | `packages/crypto/src/totp.ts`   | `packages/crypto/test/totp.test.ts`   |
 | BigInt utilities      | A-13              |                                 |                                       |
 | RSA-OAEP              | A-09, A-10, FR-11 |                                 |                                       |
 | P-256                 | A-13              |                                 |                                       |
