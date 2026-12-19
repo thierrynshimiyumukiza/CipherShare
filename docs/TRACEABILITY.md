@@ -5,46 +5,46 @@ row means the building block exists, not that the whole feature does.
 
 ## Assignment
 
-| ID   | Requirement                                                                     | Code                          | Tests                               |
-| ---- | ------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------- |
-| A-01 | Login and Registration modules for secure authentication and account management |                               |                                     |
-| A-02 | All user information encrypted before storage and decrypted on retrieval        |                               |                                     |
-| A-03 | Passwords hashed and salted before storage                                      |                               |                                     |
-| A-04 | Two-step authentication: primary credentials and a second factor                |                               |                                     |
-| A-05 | Key Management Module: generation, distribution, storage, rotation              |                               |                                     |
-| A-06 | Create, view, edit posts; view or update profiles; encrypted automatically      |                               |                                     |
-| A-07 | All critical data (user information, posts, keys) stored encrypted              |                               |                                     |
-| A-08 | MAC (CBC-MAC or HMAC) verifies integrity and detects modification               | `packages/crypto/src/hmac.ts` | `packages/crypto/test/hmac.test.ts` |
-| A-09 | Only asymmetric encryption; no symmetric encryption                             |                               |                                     |
-| A-10 | At least two different asymmetric algorithms, used for different parts          |                               |                                     |
-| A-11 | RBAC with separate administrator and regular user privileges                    |                               |                                     |
-| A-12 | Secure session management protects tokens and prevents hijacking                |                               |                                     |
-| A-13 | Note: all encryption algorithms implemented from scratch                        |                               |                                     |
+| ID   | Requirement                                                                     | Code                            | Tests                                 |
+| ---- | ------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------- |
+| A-01 | Login and Registration modules for secure authentication and account management |                                 |                                       |
+| A-02 | All user information encrypted before storage and decrypted on retrieval        |                                 |                                       |
+| A-03 | Passwords hashed and salted before storage                                      | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
+| A-04 | Two-step authentication: primary credentials and a second factor                |                                 |                                       |
+| A-05 | Key Management Module: generation, distribution, storage, rotation              |                                 |                                       |
+| A-06 | Create, view, edit posts; view or update profiles; encrypted automatically      |                                 |                                       |
+| A-07 | All critical data (user information, posts, keys) stored encrypted              |                                 |                                       |
+| A-08 | MAC (CBC-MAC or HMAC) verifies integrity and detects modification               | `packages/crypto/src/hmac.ts`   | `packages/crypto/test/hmac.test.ts`   |
+| A-09 | Only asymmetric encryption; no symmetric encryption                             |                                 |                                       |
+| A-10 | At least two different asymmetric algorithms, used for different parts          |                                 |                                       |
+| A-11 | RBAC with separate administrator and regular user privileges                    |                                 |                                       |
+| A-12 | Secure session management protects tokens and prevents hijacking                |                                 |                                       |
+| A-13 | Note: all encryption algorithms implemented from scratch                        |                                 |                                       |
 
 ## Functional requirements
 
-| ID    | Requirement                | Code                          | Tests                               |
-| ----- | -------------------------- | ----------------------------- | ----------------------------------- |
-| FR-01 | Registration               |                               |                                     |
-| FR-02 | Encrypted user information |                               |                                     |
-| FR-03 | Password protection        |                               |                                     |
-| FR-04 | Two-step authentication    |                               |                                     |
-| FR-05 | Attempt limits             |                               |                                     |
-| FR-06 | Profiles                   |                               |                                     |
-| FR-07 | Create posts               |                               |                                     |
-| FR-08 | View posts                 |                               |                                     |
-| FR-09 | Edit posts                 |                               |                                     |
-| FR-10 | Delete posts               |                               |                                     |
-| FR-11 | Local file encryption      |                               |                                     |
-| FR-12 | Share links                |                               |                                     |
-| FR-13 | Expiry                     |                               |                                     |
-| FR-14 | Download limit             |                               |                                     |
-| FR-15 | Clear errors               |                               |                                     |
-| FR-16 | Key management             |                               |                                     |
-| FR-17 | Encrypted storage          |                               |                                     |
-| FR-18 | Integrity                  | `packages/crypto/src/hmac.ts` | `packages/crypto/test/hmac.test.ts` |
-| FR-19 | Access control             |                               |                                     |
-| FR-20 | Sessions                   |                               |                                     |
+| ID    | Requirement                | Code                            | Tests                                 |
+| ----- | -------------------------- | ------------------------------- | ------------------------------------- |
+| FR-01 | Registration               |                                 |                                       |
+| FR-02 | Encrypted user information |                                 |                                       |
+| FR-03 | Password protection        | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
+| FR-04 | Two-step authentication    |                                 |                                       |
+| FR-05 | Attempt limits             |                                 |                                       |
+| FR-06 | Profiles                   |                                 |                                       |
+| FR-07 | Create posts               |                                 |                                       |
+| FR-08 | View posts                 |                                 |                                       |
+| FR-09 | Edit posts                 |                                 |                                       |
+| FR-10 | Delete posts               |                                 |                                       |
+| FR-11 | Local file encryption      |                                 |                                       |
+| FR-12 | Share links                |                                 |                                       |
+| FR-13 | Expiry                     |                                 |                                       |
+| FR-14 | Download limit             |                                 |                                       |
+| FR-15 | Clear errors               |                                 |                                       |
+| FR-16 | Key management             |                                 |                                       |
+| FR-17 | Encrypted storage          |                                 |                                       |
+| FR-18 | Integrity                  | `packages/crypto/src/hmac.ts`   | `packages/crypto/test/hmac.test.ts`   |
+| FR-19 | Access control             |                                 |                                       |
+| FR-20 | Sessions                   |                                 |                                       |
 
 ## Non-functional requirements
 
@@ -64,7 +64,7 @@ row means the building block exists, not that the whole feature does.
 | --------------------- | ----------------- | ------------------------------- | ------------------------------------- |
 | SHA-256               | A-13, FR-18       | `packages/crypto/src/sha256.ts` | `packages/crypto/test/sha256.test.ts` |
 | HMAC-SHA-256          | A-08, FR-18       | `packages/crypto/src/hmac.ts`   | `packages/crypto/test/hmac.test.ts`   |
-| PBKDF2                | A-03, FR-03       |                                 |                                       |
+| PBKDF2                | A-03, FR-03       | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
 | SHA-1, HMAC-SHA-1     | FR-04             |                                 |                                       |
 | TOTP                  | A-04, FR-04       |                                 |                                       |
 | BigInt utilities      | A-13              |                                 |                                       |
