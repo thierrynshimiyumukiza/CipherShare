@@ -60,15 +60,15 @@ row means the building block exists, not that the whole feature does.
 
 ## Crypto modules
 
-| Module                | Serves            | Code | Tests |
-| --------------------- | ----------------- | ---- | ----- |
-| SHA-256               | A-13, FR-18       |      |       |
-| HMAC-SHA-256          | A-08, FR-18       |      |       |
-| PBKDF2                | A-03, FR-03       |      |       |
-| SHA-1, HMAC-SHA-1     | FR-04             |      |       |
-| TOTP                  | A-04, FR-04       |      |       |
-| BigInt utilities      | A-13              |      |       |
-| RSA-OAEP              | A-09, A-10, FR-11 |      |       |
-| P-256                 | A-13              |      |       |
-| Koblitz, EC-ElGamal   | A-09, A-10, FR-02 |      |       |
-| Blocks, serialization | A-07, FR-17       |      |       |
+| Module                | Serves            | Code                            | Tests                                 |
+| --------------------- | ----------------- | ------------------------------- | ------------------------------------- |
+| SHA-256               | A-13, FR-18       | `packages/crypto/src/sha256.ts` | `packages/crypto/test/sha256.test.ts` |
+| HMAC-SHA-256          | A-08, FR-18       |                                 |                                       |
+| PBKDF2                | A-03, FR-03       |                                 |                                       |
+| SHA-1, HMAC-SHA-1     | FR-04             |                                 |                                       |
+| TOTP                  | A-04, FR-04       |                                 |                                       |
+| BigInt utilities      | A-13              |                                 |                                       |
+| RSA-OAEP              | A-09, A-10, FR-11 |                                 |                                       |
+| P-256                 | A-13              |                                 |                                       |
+| Koblitz, EC-ElGamal   | A-09, A-10, FR-02 |                                 |                                       |
+| Blocks, serialization | A-07, FR-17       |                                 |                                       |
