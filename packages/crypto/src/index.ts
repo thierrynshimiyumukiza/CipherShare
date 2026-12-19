@@ -32,3 +32,5 @@ export {
   elgamalDecrypt,
   elgamalEncrypt,
 } from './elgamal.js';
+export * from './blocks.js';
+export * from './keys.js';

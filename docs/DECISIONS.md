@@ -16,3 +16,28 @@ Choices made while building CipherShare, with the reason for each. Newest sectio
   belong to Phase 3 and later.
 - **D-05 The credentials note is gitignored.** `EnvrironmentalVariablesSetupReference.txt` holds live
   credentials. The `.env.example` files hold placeholders, and there is no admin password variable.
+
+## Crypto package
+
+- **D-06 Vectors.** Every module with published vectors is tested against them. EC-ElGamal has none, so
+  its test uses the RFC 5903 P-256 keys, whose `kG` and `kQ` values are published. The published OAEP
+  vector uses SHA-1 and a 1024-bit key, so the OAEP code accepts a hash for that test only. Our real
+  setting, SHA-256 with 2048 bits, is checked against OpenSSL in both directions.
+- **D-07 Not constant time.** BigInt timing depends on the values. RSA decryption blinds its input, and
+  scalar multiplication runs a fixed pattern of steps, but neither removes the leak completely. This is
+  a known limit of a from-scratch JavaScript implementation.
+- **D-08 OAEP errors are identical** for every failure, to stop Manger's attack.
+- **D-09 RSA decryption checks its own result**, because one faulty CRT result would reveal a prime.
+- **D-10 Primality** uses 40 Miller-Rabin rounds with random bases after trial division.
+- **D-11 TOTP** uses SHA-1, 6 digits and 30 seconds, with one step of drift each way. `verifyTotp`
+  returns the matched step, which the server must store so that a code works only once.
+- **D-12 Koblitz layout:** length (1 byte), data (30), counter (1). The length byte allows messages of
+  any size up to 30 bytes, and a failure to encode has probability about 2^-256.
+- **D-13 Points are stored compressed** and checked to be on the curve when read, which stops
+  invalid-curve attacks. An EC-ElGamal block is 66 bytes.
+- **D-14 Encrypt, then tag.** `rsaOpen` and `eccOpen` check the HMAC before decrypting. This is
+  essential for EC-ElGamal, whose ciphertext can be altered predictably. The tag also covers a context
+  (such as post, field and recipient), so sealed data cannot be moved to another record.
+- **D-15 Record fields are length-prefixed** (`encodeFields`) before tagging, so that different records
+  never produce the same HMAC input.
+- **D-16 RSA private keys are stored as the two primes** (256 bytes). The other values are derived.
