@@ -162,3 +162,10 @@ export function eccOpen(
 ): Uint8Array {
   return open(ECC, (block) => elgamalDecrypt(key, block), macKey, context, sealed, onProgress);
 }
+
+/** The exact size of sealed data, so a server can check an upload it cannot read. */
+export function sealedSize(algorithm: 'rsa' | 'ecc', length: number): number {
+  const { plainSize, cipherSize } = algorithm === 'rsa' ? RSA : ECC;
+  const count = Math.max(1, Math.ceil(length / plainSize));
+  return HEADER_SIZE + count * (NUMBER_SIZE + cipherSize) + TAG_SIZE;
+}

@@ -79,3 +79,25 @@ export function elgamalDecrypt(privateKey: bigint, ciphertext: Uint8Array): Uint
   if (!m) throw new Error('EC-ElGamal decryption failed');
   return koblitzDecode(m);
 }
+
+/** Encrypts a 32-byte key as two blocks. There is no tag: see `unwrapKey`. */
+export function wrapKey(publicKey: Point, key: Uint8Array): Uint8Array {
+  if (key.length !== 32) throw new Error('Only 32-byte keys can be wrapped');
+  return concatBytes(
+    elgamalEncrypt(publicKey, key.subarray(0, 16)),
+    elgamalEncrypt(publicKey, key.subarray(16)),
+  );
+}
+
+/**
+ * Use the result only as a MAC key. If the wrapped key was altered, a different key comes out and
+ * every tag made with the real one fails.
+ */
+export function unwrapKey(privateKey: bigint, wrapped: Uint8Array): Uint8Array {
+  const key = concatBytes(
+    elgamalDecrypt(privateKey, wrapped.subarray(0, ELGAMAL_BLOCK_SIZE)),
+    elgamalDecrypt(privateKey, wrapped.subarray(ELGAMAL_BLOCK_SIZE)),
+  );
+  if (key.length !== 32) throw new Error('EC-ElGamal decryption failed');
+  return key;
+}

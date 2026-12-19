@@ -7,7 +7,8 @@
     "node": ">=22.12"
   },
   "workspaces": [
-    "packages/*",
+    "packages/crypto",
+    "packages/protocol",
     "apps/*"
   ],
   "scripts": {
@@ -16,8 +17,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "npm run build -w @ciphershare/crypto && npm run typecheck --workspaces --if-present",
-    "bench": "npm run bench -w @ciphershare/crypto"
+    "typecheck": "npm run build:packages && npm run typecheck --workspaces --if-present",
+    "bench": "npm run bench -w @ciphershare/crypto",
+    "build:packages": "npm run build -w @ciphershare/crypto && npm run build -w @ciphershare/protocol"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

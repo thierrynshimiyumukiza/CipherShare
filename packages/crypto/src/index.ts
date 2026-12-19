@@ -31,6 +31,9 @@ export {
   ELGAMAL_MAX_MESSAGE,
   elgamalDecrypt,
   elgamalEncrypt,
+  unwrapKey,
+  wrapKey,
 } from './elgamal.js';
 export * from './blocks.js';
 export * from './keys.js';
+export * from './kdf.js';
