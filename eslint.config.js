@@ -44,6 +44,12 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    files: ['**/bench/**/*.mjs'],
+    languageOptions: {
+      globals: { console: 'readonly', performance: 'readonly', process: 'readonly' },
+    },
+  },
+  {
     files: ['packages/*/src/**/*.{ts,tsx,js}', 'apps/*/{src,app}/**/*.{ts,tsx,js}'],
     rules: {
       'no-restricted-imports': [

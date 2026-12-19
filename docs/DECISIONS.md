@@ -41,3 +41,9 @@ Choices made while building CipherShare, with the reason for each. Newest sectio
 - **D-15 Record fields are length-prefixed** (`encodeFields`) before tagging, so that different records
   never produce the same HMAC input.
 - **D-16 RSA private keys are stored as the two primes** (256 bytes). The other values are derived.
+
+## Parameters
+
+- **D-17 PBKDF2:** 600,000 iterations in the browser and 10,000 on the server. Reasons and measurements are
+  in [PERFORMANCE.md](PERFORMANCE.md).
+- **D-18 File limit:** 256 KB, as the SRS proposed, with 128 KB as the fallback.
