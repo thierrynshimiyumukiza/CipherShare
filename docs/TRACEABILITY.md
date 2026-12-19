@@ -65,7 +65,7 @@ row means the building block exists, not that the whole feature does.
 | SHA-256               | A-13, FR-18       | `packages/crypto/src/sha256.ts` | `packages/crypto/test/sha256.test.ts` |
 | HMAC-SHA-256          | A-08, FR-18       | `packages/crypto/src/hmac.ts`   | `packages/crypto/test/hmac.test.ts`   |
 | PBKDF2                | A-03, FR-03       | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
-| SHA-1, HMAC-SHA-1     | FR-04             |                                 |                                       |
+| SHA-1, HMAC-SHA-1     | FR-04             | `packages/crypto/src/sha1.ts`   | `packages/crypto/test/sha1.test.ts`   |
 | TOTP                  | A-04, FR-04       |                                 |                                       |
 | BigInt utilities      | A-13              |                                 |                                       |
 | RSA-OAEP              | A-09, A-10, FR-11 |                                 |                                       |
