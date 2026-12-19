@@ -26,3 +26,9 @@ export {
   encodePoint,
   generateEccKey,
 } from './p256.js';
+export {
+  ELGAMAL_BLOCK_SIZE,
+  ELGAMAL_MAX_MESSAGE,
+  elgamalDecrypt,
+  elgamalEncrypt,
+} from './elgamal.js';
