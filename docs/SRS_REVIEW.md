@@ -1,9 +1,10 @@
 # SRS review
 
-Problems found in the SRS while building the crypto package, with a recommended fix for each. These are
-proposals: nothing here is built yet.
+Problems found in the SRS while building the crypto package, with a fix for each. **All 11 fixes were
+accepted on 2026-12-19** and override the SRS where they differ. The phase for each one is in
+[DECISIONS.md](DECISIONS.md), D-19. None is built yet.
 
-| ID   | SRS section | Problem                                                                                                                                                         | Recommended fix                                                                                                                           |
+| ID   | SRS section | Problem                                                                                                                                                         | Accepted fix                                                                                                                              |
 | ---- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | R-01 | 8           | Registration is in Phase 3 but encrypts user data under system keys, which are planned for Phase 4.                                                             | Build the server part of key management (master key, system keys, loading at start) first in Phase 3. Leave rotation in Phase 4.          |
 | R-02 | 4.4         | The password gives a login value and an unlocking key, but nothing protects the stored private keys from being altered. EC-ElGamal alone cannot detect changes. | Derive a third value, a MAC key, and tag the encrypted private keys with it.                                                              |

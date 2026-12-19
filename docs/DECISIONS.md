@@ -47,3 +47,13 @@ Choices made while building CipherShare, with the reason for each. Newest sectio
 - **D-17 PBKDF2:** 600,000 iterations in the browser and 10,000 on the server. Reasons and measurements are
   in [PERFORMANCE.md](PERFORMANCE.md).
 - **D-18 File limit:** 256 KB, as the SRS proposed, with 128 KB as the fallback.
+
+## SRS changes
+
+- **D-19 All fixes in [SRS_REVIEW.md](SRS_REVIEW.md) are accepted.** Where they differ from the SRS, the
+  fix wins.
+  - Phase 3: R-01 (basic key management first), R-02 (MAC key for stored private keys), R-04 (fake salts),
+    R-05 (master passphrase), R-06 (recovery codes), R-07 (password change), R-09 (User-Agent check),
+    R-11 (one site for interface and API).
+  - Phase 4: R-03 (separate HMAC key per recipient), R-08 (resumable key rotation), R-10 (key
+    fingerprints).
