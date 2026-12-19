@@ -6,3 +6,13 @@ export * from './sha1.js';
 export * from './random.js';
 export * from './totp.js';
 export * from './bigint.js';
+export {
+  RSA_BLOCK_SIZE,
+  RSA_MAX_MESSAGE,
+  type RsaPrivateKey,
+  type RsaPublicKey,
+  generateRsaKey,
+  rsaDecrypt,
+  rsaEncrypt,
+  rsaPublicKey,
+} from './rsa.js';

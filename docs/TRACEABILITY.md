@@ -5,21 +5,21 @@ row means the building block exists, not that the whole feature does.
 
 ## Assignment
 
-| ID   | Requirement                                                                     | Code                            | Tests                                 |
-| ---- | ------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------- |
-| A-01 | Login and Registration modules for secure authentication and account management |                                 |                                       |
-| A-02 | All user information encrypted before storage and decrypted on retrieval        |                                 |                                       |
-| A-03 | Passwords hashed and salted before storage                                      | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
-| A-04 | Two-step authentication: primary credentials and a second factor                | `packages/crypto/src/totp.ts`   | `packages/crypto/test/totp.test.ts`   |
-| A-05 | Key Management Module: generation, distribution, storage, rotation              |                                 |                                       |
-| A-06 | Create, view, edit posts; view or update profiles; encrypted automatically      |                                 |                                       |
-| A-07 | All critical data (user information, posts, keys) stored encrypted              |                                 |                                       |
-| A-08 | MAC (CBC-MAC or HMAC) verifies integrity and detects modification               | `packages/crypto/src/hmac.ts`   | `packages/crypto/test/hmac.test.ts`   |
-| A-09 | Only asymmetric encryption; no symmetric encryption                             |                                 |                                       |
-| A-10 | At least two different asymmetric algorithms, used for different parts          |                                 |                                       |
-| A-11 | RBAC with separate administrator and regular user privileges                    |                                 |                                       |
-| A-12 | Secure session management protects tokens and prevents hijacking                |                                 |                                       |
-| A-13 | Note: all encryption algorithms implemented from scratch                        | `packages/crypto/src/bigint.ts` | `packages/crypto/test/bigint.test.ts` |
+| ID   | Requirement                                                                     | Code                                                          | Tests                                                                     |
+| ---- | ------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| A-01 | Login and Registration modules for secure authentication and account management |                                                               |                                                                           |
+| A-02 | All user information encrypted before storage and decrypted on retrieval        |                                                               |                                                                           |
+| A-03 | Passwords hashed and salted before storage                                      | `packages/crypto/src/pbkdf2.ts`                               | `packages/crypto/test/pbkdf2.test.ts`                                     |
+| A-04 | Two-step authentication: primary credentials and a second factor                | `packages/crypto/src/totp.ts`                                 | `packages/crypto/test/totp.test.ts`                                       |
+| A-05 | Key Management Module: generation, distribution, storage, rotation              |                                                               |                                                                           |
+| A-06 | Create, view, edit posts; view or update profiles; encrypted automatically      |                                                               |                                                                           |
+| A-07 | All critical data (user information, posts, keys) stored encrypted              |                                                               |                                                                           |
+| A-08 | MAC (CBC-MAC or HMAC) verifies integrity and detects modification               | `packages/crypto/src/hmac.ts`                                 | `packages/crypto/test/hmac.test.ts`                                       |
+| A-09 | Only asymmetric encryption; no symmetric encryption                             | `packages/crypto/src/rsa.ts`                                  | `packages/crypto/test/rsa.test.ts`                                        |
+| A-10 | At least two different asymmetric algorithms, used for different parts          | `packages/crypto/src/rsa.ts`                                  | `packages/crypto/test/rsa.test.ts`                                        |
+| A-11 | RBAC with separate administrator and regular user privileges                    |                                                               |                                                                           |
+| A-12 | Secure session management protects tokens and prevents hijacking                |                                                               |                                                                           |
+| A-13 | Note: all encryption algorithms implemented from scratch                        | `packages/crypto/src/bigint.ts`, `packages/crypto/src/rsa.ts` | `packages/crypto/test/bigint.test.ts`, `packages/crypto/test/rsa.test.ts` |
 
 ## Functional requirements
 
@@ -35,7 +35,7 @@ row means the building block exists, not that the whole feature does.
 | FR-08 | View posts                 |                                 |                                       |
 | FR-09 | Edit posts                 |                                 |                                       |
 | FR-10 | Delete posts               |                                 |                                       |
-| FR-11 | Local file encryption      |                                 |                                       |
+| FR-11 | Local file encryption      | `packages/crypto/src/rsa.ts`    | `packages/crypto/test/rsa.test.ts`    |
 | FR-12 | Share links                |                                 |                                       |
 | FR-13 | Expiry                     |                                 |                                       |
 | FR-14 | Download limit             |                                 |                                       |
@@ -68,7 +68,7 @@ row means the building block exists, not that the whole feature does.
 | SHA-1, HMAC-SHA-1     | FR-04             | `packages/crypto/src/sha1.ts`   | `packages/crypto/test/sha1.test.ts`   |
 | TOTP                  | A-04, FR-04       | `packages/crypto/src/totp.ts`   | `packages/crypto/test/totp.test.ts`   |
 | BigInt utilities      | A-13              | `packages/crypto/src/bigint.ts` | `packages/crypto/test/bigint.test.ts` |
-| RSA-OAEP              | A-09, A-10, FR-11 |                                 |                                       |
+| RSA-OAEP              | A-09, A-10, FR-11 | `packages/crypto/src/rsa.ts`    | `packages/crypto/test/rsa.test.ts`    |
 | P-256                 | A-13              |                                 |                                       |
 | Koblitz, EC-ElGamal   | A-09, A-10, FR-02 |                                 |                                       |
 | Blocks, serialization | A-07, FR-17       |                                 |                                       |
