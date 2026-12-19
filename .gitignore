@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.next/
+next-env.d.ts
+coverage/
+*.tsbuildinfo
+*.log
+
+# Secrets: every env file is ignored except the placeholder examples
+.env*
+!.env.example
+# Holds live database and admin credentials. Never commit it.
+EnvrironmentalVariablesSetupReference.txt
+
+# Ciphertext file storage (server UPLOAD_DIR)
+storage/
+
+.DS_Store
+.vscode/
+.idea/
