@@ -19,7 +19,7 @@ row means the building block exists, not that the whole feature does.
 | A-10 | At least two different asymmetric algorithms, used for different parts          |                                 |                                       |
 | A-11 | RBAC with separate administrator and regular user privileges                    |                                 |                                       |
 | A-12 | Secure session management protects tokens and prevents hijacking                |                                 |                                       |
-| A-13 | Note: all encryption algorithms implemented from scratch                        |                                 |                                       |
+| A-13 | Note: all encryption algorithms implemented from scratch                        | `packages/crypto/src/bigint.ts` | `packages/crypto/test/bigint.test.ts` |
 
 ## Functional requirements
 
@@ -67,7 +67,7 @@ row means the building block exists, not that the whole feature does.
 | PBKDF2                | A-03, FR-03       | `packages/crypto/src/pbkdf2.ts` | `packages/crypto/test/pbkdf2.test.ts` |
 | SHA-1, HMAC-SHA-1     | FR-04             | `packages/crypto/src/sha1.ts`   | `packages/crypto/test/sha1.test.ts`   |
 | TOTP                  | A-04, FR-04       | `packages/crypto/src/totp.ts`   | `packages/crypto/test/totp.test.ts`   |
-| BigInt utilities      | A-13              |                                 |                                       |
+| BigInt utilities      | A-13              | `packages/crypto/src/bigint.ts` | `packages/crypto/test/bigint.test.ts` |
 | RSA-OAEP              | A-09, A-10, FR-11 |                                 |                                       |
 | P-256                 | A-13              |                                 |                                       |
 | Koblitz, EC-ElGamal   | A-09, A-10, FR-02 |                                 |                                       |

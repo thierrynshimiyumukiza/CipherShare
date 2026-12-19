@@ -5,3 +5,4 @@ export * from './pbkdf2.js';
 export * from './sha1.js';
 export * from './random.js';
 export * from './totp.js';
+export * from './bigint.js';
