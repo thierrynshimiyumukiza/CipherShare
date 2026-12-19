@@ -16,3 +16,13 @@ export {
   rsaEncrypt,
   rsaPublicKey,
 } from './rsa.js';
+export {
+  type EccKeyPair,
+  P256_ORDER,
+  P256_POINT_SIZE,
+  type Point,
+  decodePoint,
+  eccKeyPair,
+  encodePoint,
+  generateEccKey,
+} from './p256.js';
